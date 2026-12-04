@@ -1,0 +1,12 @@
+# CreateInferenceEndpointAttributes
+
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `project_id`                                                                   | *str*                                                                          | :heavy_check_mark:                                                             | Project ID or Slug                                                             |
+| `label`                                                                        | *str*                                                                          | :heavy_check_mark:                                                             | Names the endpoint: its `name` is built as `ded-<label>-<suffix>`              |
+| `model`                                                                        | *str*                                                                          | :heavy_check_mark:                                                             | An enabled model from `GET /inference/models`                                  |
+| `site`                                                                         | [models.CreateInferenceEndpointSite](../models/createinferenceendpointsite.md) | :heavy_check_mark:                                                             | The site to run the endpoint in                                                |
+| `replicas`                                                                     | *Optional[int]*                                                                | :heavy_minus_sign:                                                             | How many replicas of the model to run                                          |

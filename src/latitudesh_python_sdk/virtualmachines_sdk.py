@@ -14,7 +14,6 @@ class VirtualMachinesSDK(BaseSDK):
     def create(
         self,
         *,
-        x_correlation_id: Optional[str] = None,
         data: Optional[
             Union[
                 models.VirtualMachinePayloadData,
@@ -31,7 +30,6 @@ class VirtualMachinesSDK(BaseSDK):
         Creates a new Virtual Machine.
 
 
-        :param x_correlation_id:
         :param data:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -48,12 +46,9 @@ class VirtualMachinesSDK(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.CreateVirtualMachineRequest(
-            x_correlation_id=x_correlation_id,
-            virtual_machine_payload=models.VirtualMachinePayload(
-                data=utils.get_pydantic_model(
-                    data, Optional[models.VirtualMachinePayloadData]
-                ),
+        request = models.VirtualMachinePayload(
+            data=utils.get_pydantic_model(
+                data, Optional[models.VirtualMachinePayloadData]
             ),
         )
 
@@ -71,11 +66,7 @@ class VirtualMachinesSDK(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.virtual_machine_payload,
-                False,
-                False,
-                "json",
-                models.VirtualMachinePayload,
+                request, False, False, "json", models.VirtualMachinePayload
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -122,7 +113,6 @@ class VirtualMachinesSDK(BaseSDK):
     async def create_async(
         self,
         *,
-        x_correlation_id: Optional[str] = None,
         data: Optional[
             Union[
                 models.VirtualMachinePayloadData,
@@ -139,7 +129,6 @@ class VirtualMachinesSDK(BaseSDK):
         Creates a new Virtual Machine.
 
 
-        :param x_correlation_id:
         :param data:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -156,12 +145,9 @@ class VirtualMachinesSDK(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.CreateVirtualMachineRequest(
-            x_correlation_id=x_correlation_id,
-            virtual_machine_payload=models.VirtualMachinePayload(
-                data=utils.get_pydantic_model(
-                    data, Optional[models.VirtualMachinePayloadData]
-                ),
+        request = models.VirtualMachinePayload(
+            data=utils.get_pydantic_model(
+                data, Optional[models.VirtualMachinePayloadData]
             ),
         )
 
@@ -179,11 +165,7 @@ class VirtualMachinesSDK(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.virtual_machine_payload,
-                False,
-                False,
-                "json",
-                models.VirtualMachinePayload,
+                request, False, False, "json", models.VirtualMachinePayload
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -237,7 +219,6 @@ class VirtualMachinesSDK(BaseSDK):
         page_size: Optional[int] = 20,
         page_number: Optional[int] = 1,
         stats_total: Optional[str] = None,
-        x_correlation_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -255,7 +236,6 @@ class VirtualMachinesSDK(BaseSDK):
         :param page_size: Number of items to return per page
         :param page_number: Page number to return (starts at 1)
         :param stats_total: Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.
-        :param x_correlation_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -279,7 +259,6 @@ class VirtualMachinesSDK(BaseSDK):
             page_size=page_size,
             page_number=page_number,
             stats_total=stats_total,
-            x_correlation_id=x_correlation_id,
         )
 
         req = self._build_request(
@@ -346,7 +325,6 @@ class VirtualMachinesSDK(BaseSDK):
                 page_size=page_size,
                 page_number=next_page,
                 stats_total=stats_total,
-                x_correlation_id=x_correlation_id,
                 retries=retries,
                 server_url=server_url,
                 timeout_ms=timeout_ms,
@@ -381,7 +359,6 @@ class VirtualMachinesSDK(BaseSDK):
         page_size: Optional[int] = 20,
         page_number: Optional[int] = 1,
         stats_total: Optional[str] = None,
-        x_correlation_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -399,7 +376,6 @@ class VirtualMachinesSDK(BaseSDK):
         :param page_size: Number of items to return per page
         :param page_number: Page number to return (starts at 1)
         :param stats_total: Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.
-        :param x_correlation_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -423,7 +399,6 @@ class VirtualMachinesSDK(BaseSDK):
             page_size=page_size,
             page_number=page_number,
             stats_total=stats_total,
-            x_correlation_id=x_correlation_id,
         )
 
         req = self._build_request_async(
@@ -490,7 +465,6 @@ class VirtualMachinesSDK(BaseSDK):
                 page_size=page_size,
                 page_number=next_page,
                 stats_total=stats_total,
-                x_correlation_id=x_correlation_id,
                 retries=retries,
                 server_url=server_url,
                 timeout_ms=timeout_ms,
@@ -881,7 +855,6 @@ class VirtualMachinesSDK(BaseSDK):
             models.VirtualMachineUpdatePayloadData,
             models.VirtualMachineUpdatePayloadDataTypedDict,
         ],
-        x_correlation_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -895,7 +868,6 @@ class VirtualMachinesSDK(BaseSDK):
 
         :param virtual_machine_id:
         :param data:
-        :param x_correlation_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -913,7 +885,6 @@ class VirtualMachinesSDK(BaseSDK):
 
         request = models.UpdateVirtualMachineRequest(
             virtual_machine_id=virtual_machine_id,
-            x_correlation_id=x_correlation_id,
             virtual_machine_update_payload=models.VirtualMachineUpdatePayload(
                 data=utils.get_pydantic_model(
                     data, models.VirtualMachineUpdatePayloadData
@@ -991,7 +962,6 @@ class VirtualMachinesSDK(BaseSDK):
             models.VirtualMachineUpdatePayloadData,
             models.VirtualMachineUpdatePayloadDataTypedDict,
         ],
-        x_correlation_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1005,7 +975,6 @@ class VirtualMachinesSDK(BaseSDK):
 
         :param virtual_machine_id:
         :param data:
-        :param x_correlation_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1023,7 +992,6 @@ class VirtualMachinesSDK(BaseSDK):
 
         request = models.UpdateVirtualMachineRequest(
             virtual_machine_id=virtual_machine_id,
-            x_correlation_id=x_correlation_id,
             virtual_machine_update_payload=models.VirtualMachineUpdatePayload(
                 data=utils.get_pydantic_model(
                     data, models.VirtualMachineUpdatePayloadData

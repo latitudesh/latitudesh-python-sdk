@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 from .lifecycle_rule_data import LifecycleRuleData, LifecycleRuleDataTypedDict
-from enum import Enum
+from .lifecycle_rule_update_payload import (
+    LifecycleRuleUpdatePayload,
+    LifecycleRuleUpdatePayloadTypedDict,
+)
 from latitudesh_python_sdk.types import (
     BaseModel,
-    Nullable,
-    OptionalNullable,
-    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -23,112 +23,12 @@ from typing import Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
-class PatchStorageBucketLifecycleRuleObjectStorageType(str, Enum):
-    LIFECYCLE_RULES = "lifecycle_rules"
-
-
-class PatchStorageBucketLifecycleRuleObjectStorageAttributesTypedDict(TypedDict):
-    name: str
-    r"""Name of the lifecycle rule"""
-    enabled: NotRequired[bool]
-    r"""Whether the rule is active"""
-    prefix: NotRequired[Nullable[str]]
-    r"""Object key prefix to filter which objects the rule applies to"""
-    expiration_days: NotRequired[int]
-    r"""Number of days after object creation when the object expires"""
-    noncurrent_days: NotRequired[Nullable[int]]
-    r"""Number of days after which noncurrent object versions expire"""
-    abort_mpu_days_after_initiation: NotRequired[Nullable[int]]
-    r"""Number of days after initiation to abort incomplete multipart uploads"""
-
-
-class PatchStorageBucketLifecycleRuleObjectStorageAttributes(BaseModel):
-    name: str
-    r"""Name of the lifecycle rule"""
-
-    enabled: Optional[bool] = None
-    r"""Whether the rule is active"""
-
-    prefix: OptionalNullable[str] = UNSET
-    r"""Object key prefix to filter which objects the rule applies to"""
-
-    expiration_days: Optional[int] = None
-    r"""Number of days after object creation when the object expires"""
-
-    noncurrent_days: OptionalNullable[int] = UNSET
-    r"""Number of days after which noncurrent object versions expire"""
-
-    abort_mpu_days_after_initiation: OptionalNullable[int] = UNSET
-    r"""Number of days after initiation to abort incomplete multipart uploads"""
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(
-            [
-                "enabled",
-                "prefix",
-                "expiration_days",
-                "noncurrent_days",
-                "abort_mpu_days_after_initiation",
-            ]
-        )
-        nullable_fields = set(
-            ["prefix", "noncurrent_days", "abort_mpu_days_after_initiation"]
-        )
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-            is_nullable_and_explicitly_set = (
-                k in nullable_fields
-                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
-            )
-
-            if val != UNSET_SENTINEL:
-                if (
-                    val is not None
-                    or k not in optional_fields
-                    or is_nullable_and_explicitly_set
-                ):
-                    m[k] = val
-
-        return m
-
-
-class PatchStorageBucketLifecycleRuleObjectStorageDataTypedDict(TypedDict):
-    type: PatchStorageBucketLifecycleRuleObjectStorageType
-    attributes: PatchStorageBucketLifecycleRuleObjectStorageAttributesTypedDict
-
-
-class PatchStorageBucketLifecycleRuleObjectStorageData(BaseModel):
-    type: PatchStorageBucketLifecycleRuleObjectStorageType
-
-    attributes: PatchStorageBucketLifecycleRuleObjectStorageAttributes
-
-
-class PatchStorageBucketLifecycleRuleObjectStorageRequestBodyTypedDict(TypedDict):
-    data: PatchStorageBucketLifecycleRuleObjectStorageDataTypedDict
-
-
-class PatchStorageBucketLifecycleRuleObjectStorageRequestBody(BaseModel):
-    data: PatchStorageBucketLifecycleRuleObjectStorageData
-
-
 class PatchStorageBucketLifecycleRuleRequestTypedDict(TypedDict):
     bucket_id: str
     r"""The object storage bucket ID"""
     id: str
     r"""The lifecycle rule ID"""
-    request_body: PatchStorageBucketLifecycleRuleObjectStorageRequestBodyTypedDict
+    lifecycle_rule_update_payload: LifecycleRuleUpdatePayloadTypedDict
 
 
 class PatchStorageBucketLifecycleRuleRequest(BaseModel):
@@ -142,8 +42,8 @@ class PatchStorageBucketLifecycleRuleRequest(BaseModel):
     ]
     r"""The lifecycle rule ID"""
 
-    request_body: Annotated[
-        PatchStorageBucketLifecycleRuleObjectStorageRequestBody,
+    lifecycle_rule_update_payload: Annotated[
+        LifecycleRuleUpdatePayload,
         FieldMetadata(request=RequestMetadata(media_type="application/json")),
     ]
 

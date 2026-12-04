@@ -1,0 +1,9 @@
+# ObjectStorageAccessKeyPayloadData
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `type`                                                                                                 | [models.ObjectStorageAccessKeyPayloadType](../models/objectstorageaccesskeypayloadtype.md)             | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `attributes`                                                                                           | [models.ObjectStorageAccessKeyPayloadAttributes](../models/objectstorageaccesskeypayloadattributes.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |

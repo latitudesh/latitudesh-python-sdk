@@ -2,12 +2,9 @@
 
 from __future__ import annotations
 from .lifecycle_rule_data import LifecycleRuleData, LifecycleRuleDataTypedDict
-from enum import Enum
+from .lifecycle_rule_payload import LifecycleRulePayload, LifecycleRulePayloadTypedDict
 from latitudesh_python_sdk.types import (
     BaseModel,
-    Nullable,
-    OptionalNullable,
-    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -23,104 +20,10 @@ from typing import Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
-class PostStorageBucketLifecycleRulesObjectStorageType(str, Enum):
-    LIFECYCLE_RULES = "lifecycle_rules"
-
-
-class PostStorageBucketLifecycleRulesObjectStorageAttributesTypedDict(TypedDict):
-    name: str
-    r"""Name of the lifecycle rule"""
-    expiration_days: int
-    r"""Number of days after object creation when the object expires and is automatically deleted"""
-    enabled: NotRequired[bool]
-    r"""Whether the rule is active. Defaults to true if not specified."""
-    prefix: NotRequired[Nullable[str]]
-    r"""Object key prefix to filter which objects the rule applies to. If not specified, the rule applies to all objects in the bucket."""
-    noncurrent_days: NotRequired[Nullable[int]]
-    r"""Number of days after which noncurrent object versions expire (for versioned buckets)"""
-    abort_mpu_days_after_initiation: NotRequired[Nullable[int]]
-    r"""Number of days after initiation to abort incomplete multipart uploads"""
-
-
-class PostStorageBucketLifecycleRulesObjectStorageAttributes(BaseModel):
-    name: str
-    r"""Name of the lifecycle rule"""
-
-    expiration_days: int
-    r"""Number of days after object creation when the object expires and is automatically deleted"""
-
-    enabled: Optional[bool] = True
-    r"""Whether the rule is active. Defaults to true if not specified."""
-
-    prefix: OptionalNullable[str] = UNSET
-    r"""Object key prefix to filter which objects the rule applies to. If not specified, the rule applies to all objects in the bucket."""
-
-    noncurrent_days: OptionalNullable[int] = UNSET
-    r"""Number of days after which noncurrent object versions expire (for versioned buckets)"""
-
-    abort_mpu_days_after_initiation: OptionalNullable[int] = UNSET
-    r"""Number of days after initiation to abort incomplete multipart uploads"""
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(
-            ["enabled", "prefix", "noncurrent_days", "abort_mpu_days_after_initiation"]
-        )
-        nullable_fields = set(
-            ["prefix", "noncurrent_days", "abort_mpu_days_after_initiation"]
-        )
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-            is_nullable_and_explicitly_set = (
-                k in nullable_fields
-                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
-            )
-
-            if val != UNSET_SENTINEL:
-                if (
-                    val is not None
-                    or k not in optional_fields
-                    or is_nullable_and_explicitly_set
-                ):
-                    m[k] = val
-
-        return m
-
-
-class PostStorageBucketLifecycleRulesObjectStorageDataTypedDict(TypedDict):
-    type: PostStorageBucketLifecycleRulesObjectStorageType
-    attributes: PostStorageBucketLifecycleRulesObjectStorageAttributesTypedDict
-
-
-class PostStorageBucketLifecycleRulesObjectStorageData(BaseModel):
-    type: PostStorageBucketLifecycleRulesObjectStorageType
-
-    attributes: PostStorageBucketLifecycleRulesObjectStorageAttributes
-
-
-class PostStorageBucketLifecycleRulesObjectStorageRequestBodyTypedDict(TypedDict):
-    data: PostStorageBucketLifecycleRulesObjectStorageDataTypedDict
-
-
-class PostStorageBucketLifecycleRulesObjectStorageRequestBody(BaseModel):
-    data: PostStorageBucketLifecycleRulesObjectStorageData
-
-
 class PostStorageBucketLifecycleRulesRequestTypedDict(TypedDict):
     bucket_id: str
     r"""The object storage bucket ID"""
-    request_body: PostStorageBucketLifecycleRulesObjectStorageRequestBodyTypedDict
+    lifecycle_rule_payload: LifecycleRulePayloadTypedDict
 
 
 class PostStorageBucketLifecycleRulesRequest(BaseModel):
@@ -129,8 +32,8 @@ class PostStorageBucketLifecycleRulesRequest(BaseModel):
     ]
     r"""The object storage bucket ID"""
 
-    request_body: Annotated[
-        PostStorageBucketLifecycleRulesObjectStorageRequestBody,
+    lifecycle_rule_payload: Annotated[
+        LifecycleRulePayload,
         FieldMetadata(request=RequestMetadata(media_type="application/json")),
     ]
 

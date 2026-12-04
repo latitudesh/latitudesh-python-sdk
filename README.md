@@ -336,6 +336,11 @@ with Latitudesh(
 * [post_inference_api_key](docs/sdks/inference/README.md#post_inference_api_key) - Create an inference API key
 * [delete_inference_api_key](docs/sdks/inference/README.md#delete_inference_api_key) - Revoke an inference API key
 * [get_inference_usage](docs/sdks/inference/README.md#get_inference_usage) - Get inference usage for a project
+* [get_inference_endpoints](docs/sdks/inference/README.md#get_inference_endpoints) - List dedicated inference endpoints
+* [post_inference_endpoint](docs/sdks/inference/README.md#post_inference_endpoint) - Order a dedicated inference endpoint
+* [get_inference_endpoint](docs/sdks/inference/README.md#get_inference_endpoint) - Retrieve a dedicated inference endpoint
+* [delete_inference_endpoint](docs/sdks/inference/README.md#delete_inference_endpoint) - Delete a dedicated inference endpoint
+* [patch_inference_endpoint](docs/sdks/inference/README.md#patch_inference_endpoint) - Scale a dedicated inference endpoint
 
 ### [IpAddresses](docs/sdks/ipaddressessdk/README.md)
 
@@ -594,7 +599,7 @@ with Latitudesh(
     bearer=os.getenv("LATITUDESH_BEARER"),
 ) as latitudesh:
 
-    res = latitudesh.events.list(page_size=20, page_number=1)
+    res = latitudesh.inference.get_inference_endpoints(project_id="proj_vYAZqG3pqMQ94", page_size=50, page_number=1)
 
     while res is not None:
         # Handle items
@@ -709,7 +714,7 @@ with Latitudesh(
 
 
 **Inherit from [`LatitudeshError`](./src/latitudesh_python_sdk/models/latitudesherror.py)**:
-* [`ErrorObject`](./src/latitudesh_python_sdk/models/errorobject.py): Applicable to 70 of 219 methods.*
+* [`ErrorObject`](./src/latitudesh_python_sdk/models/errorobject.py): Applicable to 70 of 224 methods.*
 * [`ResponseValidationError`](./src/latitudesh_python_sdk/models/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

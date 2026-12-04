@@ -1,9 +1,0 @@
-# PostStorageAccessKeysObjectStorageData
-
-
-## Fields
-
-| Field                                                                                                            | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      |
-| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `type`                                                                                                           | [models.PostStorageAccessKeysObjectStorageType](../models/poststorageaccesskeysobjectstoragetype.md)             | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
-| `attributes`                                                                                                     | [models.PostStorageAccessKeysObjectStorageAttributes](../models/poststorageaccesskeysobjectstorageattributes.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |

@@ -1,0 +1,9 @@
+# PostStorageAccessKeysData
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `type`                                                                                           | [Optional[models.PostStorageAccessKeysType]](../models/poststorageaccesskeystype.md)             | :heavy_minus_sign:                                                                               | N/A                                                                                              |
+| `attributes`                                                                                     | [Optional[models.PostStorageAccessKeysAttributes]](../models/poststorageaccesskeysattributes.md) | :heavy_minus_sign:                                                                               | N/A                                                                                              |

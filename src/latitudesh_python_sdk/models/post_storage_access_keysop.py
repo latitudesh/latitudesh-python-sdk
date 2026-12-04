@@ -13,130 +13,11 @@ from latitudesh_python_sdk.types import (
 )
 from latitudesh_python_sdk.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Any, List, Optional
+from typing import Any, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-class PostStorageAccessKeysObjectStorageType(str, Enum):
-    ACCESS_KEYS = "access_keys"
-
-
-class PostStorageAccessKeysObjectStorageStorageClass(str, Enum):
-    r"""Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST."""
-
-    STANDARD = "standard"
-    HIGH_PERFORMANCE = "high_performance"
-
-
-class PostStorageAccessKeysAccessScope(str, Enum):
-    r"""`fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`."""
-
-    FULLACCESS = "fullaccess"
-    LIMITED_ACCESS = "limited_access"
-
-
-class PostStorageAccessKeysPermission(str, Enum):
-    r"""`readonly` grants read-only access; `rw` grants read and write access."""
-
-    READONLY = "readonly"
-    RW = "rw"
-
-
-class PostStorageAccessKeysBucketPermissionsTypedDict(TypedDict):
-    bucket_id: str
-    r"""Bucket (object storage) ID to grant access to."""
-    permission: PostStorageAccessKeysPermission
-    r"""`readonly` grants read-only access; `rw` grants read and write access."""
-
-
-class PostStorageAccessKeysBucketPermissions(BaseModel):
-    bucket_id: str
-    r"""Bucket (object storage) ID to grant access to."""
-
-    permission: PostStorageAccessKeysPermission
-    r"""`readonly` grants read-only access; `rw` grants read and write access."""
-
-
-class PostStorageAccessKeysObjectStorageAttributesTypedDict(TypedDict):
-    project: str
-    r"""Project ID or slug the access key belongs to."""
-    storage_class: PostStorageAccessKeysObjectStorageStorageClass
-    r"""Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST."""
-    name: str
-    r"""Name for the access key. Normalized server-side (lowercased, with special characters replaced by hyphens)."""
-    access_scope: PostStorageAccessKeysAccessScope
-    r"""`fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`."""
-    region: str
-    r"""Region slug (e.g., `DAL`, `SAO2`). Selects the VAST cluster for `high_performance` storage. Required for all requests."""
-    bucket_permissions: NotRequired[
-        List[PostStorageAccessKeysBucketPermissionsTypedDict]
-    ]
-    r"""Per-bucket permissions. Required when `access_scope` is `limited_access`; ignored for `fullaccess`."""
-
-
-class PostStorageAccessKeysObjectStorageAttributes(BaseModel):
-    project: str
-    r"""Project ID or slug the access key belongs to."""
-
-    storage_class: PostStorageAccessKeysObjectStorageStorageClass
-    r"""Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST."""
-
-    name: str
-    r"""Name for the access key. Normalized server-side (lowercased, with special characters replaced by hyphens)."""
-
-    access_scope: PostStorageAccessKeysAccessScope
-    r"""`fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`."""
-
-    region: str
-    r"""Region slug (e.g., `DAL`, `SAO2`). Selects the VAST cluster for `high_performance` storage. Required for all requests."""
-
-    bucket_permissions: Optional[List[PostStorageAccessKeysBucketPermissions]] = None
-    r"""Per-bucket permissions. Required when `access_scope` is `limited_access`; ignored for `fullaccess`."""
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(["bucket_permissions"])
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class PostStorageAccessKeysObjectStorageDataTypedDict(TypedDict):
-    type: PostStorageAccessKeysObjectStorageType
-    attributes: PostStorageAccessKeysObjectStorageAttributesTypedDict
-
-
-class PostStorageAccessKeysObjectStorageData(BaseModel):
-    type: PostStorageAccessKeysObjectStorageType
-
-    attributes: PostStorageAccessKeysObjectStorageAttributes
-
-
-class PostStorageAccessKeysObjectStorageRequestBodyTypedDict(TypedDict):
-    data: PostStorageAccessKeysObjectStorageDataTypedDict
-
-
-class PostStorageAccessKeysObjectStorageRequestBody(BaseModel):
-    data: PostStorageAccessKeysObjectStorageData
-
-
-class PostStorageAccessKeysObjectStorageResponseType(str, Enum):
+class PostStorageAccessKeysType(str, Enum):
     ACCESS_KEYS = "access_keys"
 
 
@@ -273,14 +154,14 @@ class PostStorageAccessKeysUser(BaseModel):
         return m
 
 
-class PostStorageAccessKeysObjectStorageResponseAttributesTypedDict(TypedDict):
+class PostStorageAccessKeysAttributesTypedDict(TypedDict):
     access_key: NotRequired[AccessKeyTypedDict]
     r"""The newly created access key. The secret is included only in this create response and cannot be retrieved again. Field names depend on the provider: `standard` (Wasabi) returns `access_key_id` and `secret_access_key`; `high_performance` (VAST) returns `access_key` and `secret_key`."""
     user: NotRequired[PostStorageAccessKeysUserTypedDict]
     r"""Provider-side IAM user the access key belongs to."""
 
 
-class PostStorageAccessKeysObjectStorageResponseAttributes(BaseModel):
+class PostStorageAccessKeysAttributes(BaseModel):
     access_key: Optional[AccessKey] = None
     r"""The newly created access key. The secret is included only in this create response and cannot be retrieved again. Field names depend on the provider: `standard` (Wasabi) returns `access_key_id` and `secret_access_key`; `high_performance` (VAST) returns `access_key` and `secret_key`."""
 
@@ -311,17 +192,15 @@ class PostStorageAccessKeysObjectStorageResponseAttributes(BaseModel):
         return m
 
 
-class PostStorageAccessKeysObjectStorageResponseDataTypedDict(TypedDict):
-    type: NotRequired[PostStorageAccessKeysObjectStorageResponseType]
-    attributes: NotRequired[
-        PostStorageAccessKeysObjectStorageResponseAttributesTypedDict
-    ]
+class PostStorageAccessKeysDataTypedDict(TypedDict):
+    type: NotRequired[PostStorageAccessKeysType]
+    attributes: NotRequired[PostStorageAccessKeysAttributesTypedDict]
 
 
-class PostStorageAccessKeysObjectStorageResponseData(BaseModel):
-    type: Optional[PostStorageAccessKeysObjectStorageResponseType] = None
+class PostStorageAccessKeysData(BaseModel):
+    type: Optional[PostStorageAccessKeysType] = None
 
-    attributes: Optional[PostStorageAccessKeysObjectStorageResponseAttributes] = None
+    attributes: Optional[PostStorageAccessKeysAttributes] = None
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -350,13 +229,13 @@ class PostStorageAccessKeysObjectStorageResponseData(BaseModel):
 class PostStorageAccessKeysResponseBodyTypedDict(TypedDict):
     r"""Created"""
 
-    data: NotRequired[PostStorageAccessKeysObjectStorageResponseDataTypedDict]
+    data: NotRequired[PostStorageAccessKeysDataTypedDict]
 
 
 class PostStorageAccessKeysResponseBody(BaseModel):
     r"""Created"""
 
-    data: Optional[PostStorageAccessKeysObjectStorageResponseData] = None
+    data: Optional[PostStorageAccessKeysData] = None
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

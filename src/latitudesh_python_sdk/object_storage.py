@@ -396,8 +396,8 @@ class ObjectStorage(BaseSDK):
         self,
         *,
         data: Union[
-            models.PostStorageAccessKeysObjectStorageData,
-            models.PostStorageAccessKeysObjectStorageDataTypedDict,
+            models.ObjectStorageAccessKeyPayloadData,
+            models.ObjectStorageAccessKeyPayloadDataTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -424,9 +424,9 @@ class ObjectStorage(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.PostStorageAccessKeysObjectStorageRequestBody(
+        request = models.ObjectStorageAccessKeyPayload(
             data=utils.get_pydantic_model(
-                data, models.PostStorageAccessKeysObjectStorageData
+                data, models.ObjectStorageAccessKeyPayloadData
             ),
         )
 
@@ -444,11 +444,7 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request,
-                False,
-                False,
-                "json",
-                models.PostStorageAccessKeysObjectStorageRequestBody,
+                request, False, False, "json", models.ObjectStorageAccessKeyPayload
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -504,8 +500,8 @@ class ObjectStorage(BaseSDK):
         self,
         *,
         data: Union[
-            models.PostStorageAccessKeysObjectStorageData,
-            models.PostStorageAccessKeysObjectStorageDataTypedDict,
+            models.ObjectStorageAccessKeyPayloadData,
+            models.ObjectStorageAccessKeyPayloadDataTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -532,9 +528,9 @@ class ObjectStorage(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.PostStorageAccessKeysObjectStorageRequestBody(
+        request = models.ObjectStorageAccessKeyPayload(
             data=utils.get_pydantic_model(
-                data, models.PostStorageAccessKeysObjectStorageData
+                data, models.ObjectStorageAccessKeyPayloadData
             ),
         )
 
@@ -552,11 +548,7 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request,
-                False,
-                False,
-                "json",
-                models.PostStorageAccessKeysObjectStorageRequestBody,
+                request, False, False, "json", models.ObjectStorageAccessKeyPayload
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -1268,8 +1260,7 @@ class ObjectStorage(BaseSDK):
         self,
         *,
         data: Union[
-            models.PostStorageBucketsObjectStorageData,
-            models.PostStorageBucketsObjectStorageDataTypedDict,
+            models.ObjectStoragePayloadData, models.ObjectStoragePayloadDataTypedDict
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1296,10 +1287,8 @@ class ObjectStorage(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.PostStorageBucketsObjectStorageRequestBody(
-            data=utils.get_pydantic_model(
-                data, models.PostStorageBucketsObjectStorageData
-            ),
+        request = models.ObjectStoragePayload(
+            data=utils.get_pydantic_model(data, models.ObjectStoragePayloadData),
         )
 
         req = self._build_request(
@@ -1316,11 +1305,7 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request,
-                False,
-                False,
-                "json",
-                models.PostStorageBucketsObjectStorageRequestBody,
+                request, False, False, "json", models.ObjectStoragePayload
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -1377,8 +1362,7 @@ class ObjectStorage(BaseSDK):
         self,
         *,
         data: Union[
-            models.PostStorageBucketsObjectStorageData,
-            models.PostStorageBucketsObjectStorageDataTypedDict,
+            models.ObjectStoragePayloadData, models.ObjectStoragePayloadDataTypedDict
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1405,10 +1389,8 @@ class ObjectStorage(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.PostStorageBucketsObjectStorageRequestBody(
-            data=utils.get_pydantic_model(
-                data, models.PostStorageBucketsObjectStorageData
-            ),
+        request = models.ObjectStoragePayload(
+            data=utils.get_pydantic_model(data, models.ObjectStoragePayloadData),
         )
 
         req = self._build_request_async(
@@ -1425,11 +1407,7 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request,
-                False,
-                False,
-                "json",
-                models.PostStorageBucketsObjectStorageRequestBody,
+                request, False, False, "json", models.ObjectStoragePayload
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -1871,8 +1849,8 @@ class ObjectStorage(BaseSDK):
         *,
         id: str,
         data: Union[
-            models.PatchStorageBucketsObjectStorageData,
-            models.PatchStorageBucketsObjectStorageDataTypedDict,
+            models.ObjectStorageUpdatePayloadData,
+            models.ObjectStorageUpdatePayloadDataTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1902,9 +1880,9 @@ class ObjectStorage(BaseSDK):
 
         request = models.PatchStorageBucketsRequest(
             id=id,
-            request_body=models.PatchStorageBucketsObjectStorageRequestBody(
+            object_storage_update_payload=models.ObjectStorageUpdatePayload(
                 data=utils.get_pydantic_model(
-                    data, models.PatchStorageBucketsObjectStorageData
+                    data, models.ObjectStorageUpdatePayloadData
                 ),
             ),
         )
@@ -1923,11 +1901,11 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.request_body,
+                request.object_storage_update_payload,
                 False,
                 False,
                 "json",
-                models.PatchStorageBucketsObjectStorageRequestBody,
+                models.ObjectStorageUpdatePayload,
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -1976,8 +1954,8 @@ class ObjectStorage(BaseSDK):
         *,
         id: str,
         data: Union[
-            models.PatchStorageBucketsObjectStorageData,
-            models.PatchStorageBucketsObjectStorageDataTypedDict,
+            models.ObjectStorageUpdatePayloadData,
+            models.ObjectStorageUpdatePayloadDataTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2007,9 +1985,9 @@ class ObjectStorage(BaseSDK):
 
         request = models.PatchStorageBucketsRequest(
             id=id,
-            request_body=models.PatchStorageBucketsObjectStorageRequestBody(
+            object_storage_update_payload=models.ObjectStorageUpdatePayload(
                 data=utils.get_pydantic_model(
-                    data, models.PatchStorageBucketsObjectStorageData
+                    data, models.ObjectStorageUpdatePayloadData
                 ),
             ),
         )
@@ -2028,11 +2006,11 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.request_body,
+                request.object_storage_update_payload,
                 False,
                 False,
                 "json",
-                models.PatchStorageBucketsObjectStorageRequestBody,
+                models.ObjectStorageUpdatePayload,
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -2269,8 +2247,7 @@ class ObjectStorage(BaseSDK):
         *,
         bucket_id: str,
         data: Union[
-            models.PostStorageBucketLifecycleRulesObjectStorageData,
-            models.PostStorageBucketLifecycleRulesObjectStorageDataTypedDict,
+            models.LifecycleRulePayloadData, models.LifecycleRulePayloadDataTypedDict
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2300,10 +2277,8 @@ class ObjectStorage(BaseSDK):
 
         request = models.PostStorageBucketLifecycleRulesRequest(
             bucket_id=bucket_id,
-            request_body=models.PostStorageBucketLifecycleRulesObjectStorageRequestBody(
-                data=utils.get_pydantic_model(
-                    data, models.PostStorageBucketLifecycleRulesObjectStorageData
-                ),
+            lifecycle_rule_payload=models.LifecycleRulePayload(
+                data=utils.get_pydantic_model(data, models.LifecycleRulePayloadData),
             ),
         )
 
@@ -2321,11 +2296,11 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.request_body,
+                request.lifecycle_rule_payload,
                 False,
                 False,
                 "json",
-                models.PostStorageBucketLifecycleRulesObjectStorageRequestBody,
+                models.LifecycleRulePayload,
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -2387,8 +2362,7 @@ class ObjectStorage(BaseSDK):
         *,
         bucket_id: str,
         data: Union[
-            models.PostStorageBucketLifecycleRulesObjectStorageData,
-            models.PostStorageBucketLifecycleRulesObjectStorageDataTypedDict,
+            models.LifecycleRulePayloadData, models.LifecycleRulePayloadDataTypedDict
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2418,10 +2392,8 @@ class ObjectStorage(BaseSDK):
 
         request = models.PostStorageBucketLifecycleRulesRequest(
             bucket_id=bucket_id,
-            request_body=models.PostStorageBucketLifecycleRulesObjectStorageRequestBody(
-                data=utils.get_pydantic_model(
-                    data, models.PostStorageBucketLifecycleRulesObjectStorageData
-                ),
+            lifecycle_rule_payload=models.LifecycleRulePayload(
+                data=utils.get_pydantic_model(data, models.LifecycleRulePayloadData),
             ),
         )
 
@@ -2439,11 +2411,11 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.request_body,
+                request.lifecycle_rule_payload,
                 False,
                 False,
                 "json",
-                models.PostStorageBucketLifecycleRulesObjectStorageRequestBody,
+                models.LifecycleRulePayload,
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -2904,8 +2876,8 @@ class ObjectStorage(BaseSDK):
         bucket_id: str,
         id: str,
         data: Union[
-            models.PatchStorageBucketLifecycleRuleObjectStorageData,
-            models.PatchStorageBucketLifecycleRuleObjectStorageDataTypedDict,
+            models.LifecycleRuleUpdatePayloadData,
+            models.LifecycleRuleUpdatePayloadDataTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2937,9 +2909,9 @@ class ObjectStorage(BaseSDK):
         request = models.PatchStorageBucketLifecycleRuleRequest(
             bucket_id=bucket_id,
             id=id,
-            request_body=models.PatchStorageBucketLifecycleRuleObjectStorageRequestBody(
+            lifecycle_rule_update_payload=models.LifecycleRuleUpdatePayload(
                 data=utils.get_pydantic_model(
-                    data, models.PatchStorageBucketLifecycleRuleObjectStorageData
+                    data, models.LifecycleRuleUpdatePayloadData
                 ),
             ),
         )
@@ -2958,11 +2930,11 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.request_body,
+                request.lifecycle_rule_update_payload,
                 False,
                 False,
                 "json",
-                models.PatchStorageBucketLifecycleRuleObjectStorageRequestBody,
+                models.LifecycleRuleUpdatePayload,
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -3025,8 +2997,8 @@ class ObjectStorage(BaseSDK):
         bucket_id: str,
         id: str,
         data: Union[
-            models.PatchStorageBucketLifecycleRuleObjectStorageData,
-            models.PatchStorageBucketLifecycleRuleObjectStorageDataTypedDict,
+            models.LifecycleRuleUpdatePayloadData,
+            models.LifecycleRuleUpdatePayloadDataTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -3058,9 +3030,9 @@ class ObjectStorage(BaseSDK):
         request = models.PatchStorageBucketLifecycleRuleRequest(
             bucket_id=bucket_id,
             id=id,
-            request_body=models.PatchStorageBucketLifecycleRuleObjectStorageRequestBody(
+            lifecycle_rule_update_payload=models.LifecycleRuleUpdatePayload(
                 data=utils.get_pydantic_model(
-                    data, models.PatchStorageBucketLifecycleRuleObjectStorageData
+                    data, models.LifecycleRuleUpdatePayloadData
                 ),
             ),
         )
@@ -3079,11 +3051,11 @@ class ObjectStorage(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.request_body,
+                request.lifecycle_rule_update_payload,
                 False,
                 False,
                 "json",
-                models.PatchStorageBucketLifecycleRuleObjectStorageRequestBody,
+                models.LifecycleRuleUpdatePayload,
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,

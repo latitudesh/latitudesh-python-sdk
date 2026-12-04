@@ -124,12 +124,12 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_access_keys(data={
-        "type": latitudesh_python_sdk.PostStorageAccessKeysObjectStorageType.ACCESS_KEYS,
+        "type": latitudesh_python_sdk.ObjectStorageAccessKeyPayloadType.ACCESS_KEYS,
         "attributes": {
             "project": "<value>",
-            "storage_class": latitudesh_python_sdk.PostStorageAccessKeysObjectStorageStorageClass.HIGH_PERFORMANCE,
+            "storage_class": latitudesh_python_sdk.ObjectStorageAccessKeyPayloadStorageClass.HIGH_PERFORMANCE,
             "name": "<value>",
-            "access_scope": latitudesh_python_sdk.PostStorageAccessKeysAccessScope.LIMITED_ACCESS,
+            "access_scope": latitudesh_python_sdk.AccessScope.LIMITED_ACCESS,
             "region": "<value>",
         },
     })
@@ -152,12 +152,12 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_access_keys(data={
-        "type": latitudesh_python_sdk.PostStorageAccessKeysObjectStorageType.ACCESS_KEYS,
+        "type": latitudesh_python_sdk.ObjectStorageAccessKeyPayloadType.ACCESS_KEYS,
         "attributes": {
             "project": "proj_6059EqYkOQj8p",
-            "storage_class": latitudesh_python_sdk.PostStorageAccessKeysObjectStorageStorageClass.STANDARD,
+            "storage_class": latitudesh_python_sdk.ObjectStorageAccessKeyPayloadStorageClass.STANDARD,
             "name": "my-access-key",
-            "access_scope": latitudesh_python_sdk.PostStorageAccessKeysAccessScope.FULLACCESS,
+            "access_scope": latitudesh_python_sdk.AccessScope.FULLACCESS,
             "region": "DAL",
         },
     })
@@ -180,21 +180,21 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_access_keys(data={
-        "type": latitudesh_python_sdk.PostStorageAccessKeysObjectStorageType.ACCESS_KEYS,
+        "type": latitudesh_python_sdk.ObjectStorageAccessKeyPayloadType.ACCESS_KEYS,
         "attributes": {
             "project": "proj_6059EqYkOQj8p",
-            "storage_class": latitudesh_python_sdk.PostStorageAccessKeysObjectStorageStorageClass.STANDARD,
+            "storage_class": latitudesh_python_sdk.ObjectStorageAccessKeyPayloadStorageClass.STANDARD,
             "name": "my-limited-key",
-            "access_scope": latitudesh_python_sdk.PostStorageAccessKeysAccessScope.LIMITED_ACCESS,
+            "access_scope": latitudesh_python_sdk.AccessScope.LIMITED_ACCESS,
             "region": "DAL",
             "bucket_permissions": [
                 {
                     "bucket_id": "bkt_6VE1Wd37dXnZJ",
-                    "permission": latitudesh_python_sdk.PostStorageAccessKeysPermission.READONLY,
+                    "permission": latitudesh_python_sdk.Permission.READONLY,
                 },
                 {
                     "bucket_id": "bkt_7WF2Xe48eYoAK",
-                    "permission": latitudesh_python_sdk.PostStorageAccessKeysPermission.RW,
+                    "permission": latitudesh_python_sdk.Permission.RW,
                 },
             ],
         },
@@ -218,12 +218,12 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_access_keys(data={
-        "type": latitudesh_python_sdk.PostStorageAccessKeysObjectStorageType.ACCESS_KEYS,
+        "type": latitudesh_python_sdk.ObjectStorageAccessKeyPayloadType.ACCESS_KEYS,
         "attributes": {
             "project": "<value>",
-            "storage_class": latitudesh_python_sdk.PostStorageAccessKeysObjectStorageStorageClass.HIGH_PERFORMANCE,
+            "storage_class": latitudesh_python_sdk.ObjectStorageAccessKeyPayloadStorageClass.HIGH_PERFORMANCE,
             "name": "<value>",
-            "access_scope": latitudesh_python_sdk.PostStorageAccessKeysAccessScope.LIMITED_ACCESS,
+            "access_scope": latitudesh_python_sdk.AccessScope.LIMITED_ACCESS,
             "region": "<value>",
         },
     })
@@ -235,10 +235,10 @@ with Latitudesh(
 
 ### Parameters
 
-| Parameter                                                                                               | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `data`                                                                                                  | [models.PostStorageAccessKeysObjectStorageData](../../models/poststorageaccesskeysobjectstoragedata.md) | :heavy_check_mark:                                                                                      | N/A                                                                                                     |
-| `retries`                                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                        | :heavy_minus_sign:                                                                                      | Configuration to override the default retry behavior of the client.                                     |
+| Parameter                                                                                     | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `data`                                                                                        | [models.ObjectStorageAccessKeyPayloadData](../../models/objectstorageaccesskeypayloaddata.md) | :heavy_check_mark:                                                                            | N/A                                                                                           |
+| `retries`                                                                                     | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                              | :heavy_minus_sign:                                                                            | Configuration to override the default retry behavior of the client.                           |
 
 ### Response
 
@@ -397,7 +397,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_buckets(data={
-        "type": latitudesh_python_sdk.PostStorageBucketsObjectStorageType.OBJECTS,
+        "type": latitudesh_python_sdk.ObjectStoragePayloadType.OBJECTS,
         "attributes": {
             "project": "proj_6059EqYkOQj8p",
             "name": "my-bucket",
@@ -423,7 +423,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_buckets(data={
-        "type": latitudesh_python_sdk.PostStorageBucketsObjectStorageType.OBJECTS,
+        "type": latitudesh_python_sdk.ObjectStoragePayloadType.OBJECTS,
         "attributes": {
             "project": "proj_6059EqYkOQj8p",
             "name": "customer-bucket",
@@ -451,7 +451,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_buckets(data={
-        "type": latitudesh_python_sdk.PostStorageBucketsObjectStorageType.OBJECTS,
+        "type": latitudesh_python_sdk.ObjectStoragePayloadType.OBJECTS,
         "attributes": {
             "project": "<value>",
             "name": "<value>",
@@ -477,7 +477,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_buckets(data={
-        "type": latitudesh_python_sdk.PostStorageBucketsObjectStorageType.OBJECTS,
+        "type": latitudesh_python_sdk.ObjectStoragePayloadType.OBJECTS,
         "attributes": {
             "project": "<value>",
             "name": "<value>",
@@ -503,7 +503,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_buckets(data={
-        "type": latitudesh_python_sdk.PostStorageBucketsObjectStorageType.OBJECTS,
+        "type": latitudesh_python_sdk.ObjectStoragePayloadType.OBJECTS,
         "attributes": {
             "project": "<value>",
             "name": "<value>",
@@ -518,10 +518,10 @@ with Latitudesh(
 
 ### Parameters
 
-| Parameter                                                                                         | Type                                                                                              | Required                                                                                          | Description                                                                                       |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `data`                                                                                            | [models.PostStorageBucketsObjectStorageData](../../models/poststoragebucketsobjectstoragedata.md) | :heavy_check_mark:                                                                                | N/A                                                                                               |
-| `retries`                                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                  | :heavy_minus_sign:                                                                                | Configuration to override the default retry behavior of the client.                               |
+| Parameter                                                                   | Type                                                                        | Required                                                                    | Description                                                                 |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `data`                                                                      | [models.ObjectStoragePayloadData](../../models/objectstoragepayloaddata.md) | :heavy_check_mark:                                                          | N/A                                                                         |
+| `retries`                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)            | :heavy_minus_sign:                                                          | Configuration to override the default retry behavior of the client.         |
 
 ### Response
 
@@ -632,7 +632,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.patch_storage_buckets(id="bucket_KXgRdRyoOv9k5", data={
-        "type": latitudesh_python_sdk.PatchStorageBucketsObjectStorageType.OBJECTS,
+        "type": latitudesh_python_sdk.ObjectStorageUpdatePayloadType.OBJECTS,
         "attributes": {
             "versioning": True,
         },
@@ -645,11 +645,11 @@ with Latitudesh(
 
 ### Parameters
 
-| Parameter                                                                                           | Type                                                                                                | Required                                                                                            | Description                                                                                         |
-| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `id`                                                                                                | *str*                                                                                               | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
-| `data`                                                                                              | [models.PatchStorageBucketsObjectStorageData](../../models/patchstoragebucketsobjectstoragedata.md) | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
-| `retries`                                                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                    | :heavy_minus_sign:                                                                                  | Configuration to override the default retry behavior of the client.                                 |
+| Parameter                                                                               | Type                                                                                    | Required                                                                                | Description                                                                             |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `id`                                                                                    | *str*                                                                                   | :heavy_check_mark:                                                                      | N/A                                                                                     |
+| `data`                                                                                  | [models.ObjectStorageUpdatePayloadData](../../models/objectstorageupdatepayloaddata.md) | :heavy_check_mark:                                                                      | N/A                                                                                     |
+| `retries`                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                        | :heavy_minus_sign:                                                                      | Configuration to override the default retry behavior of the client.                     |
 
 ### Response
 
@@ -720,7 +720,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_bucket_lifecycle_rules(bucket_id="<id>", data={
-        "type": latitudesh_python_sdk.PostStorageBucketLifecycleRulesObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRulePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "delete-old-logs",
             "prefix": "logs/",
@@ -746,7 +746,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_bucket_lifecycle_rules(bucket_id="<id>", data={
-        "type": latitudesh_python_sdk.PostStorageBucketLifecycleRulesObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRulePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "full-cleanup-rule",
             "prefix": "temp/",
@@ -774,7 +774,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_bucket_lifecycle_rules(bucket_id="<id>", data={
-        "type": latitudesh_python_sdk.PostStorageBucketLifecycleRulesObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRulePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "<value>",
             "expiration_days": 69486,
@@ -799,7 +799,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_bucket_lifecycle_rules(bucket_id="<id>", data={
-        "type": latitudesh_python_sdk.PostStorageBucketLifecycleRulesObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRulePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "<value>",
             "expiration_days": 69486,
@@ -824,7 +824,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.post_storage_bucket_lifecycle_rules(bucket_id="<id>", data={
-        "type": latitudesh_python_sdk.PostStorageBucketLifecycleRulesObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRulePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "<value>",
             "expiration_days": 69486,
@@ -838,11 +838,11 @@ with Latitudesh(
 
 ### Parameters
 
-| Parameter                                                                                                                   | Type                                                                                                                        | Required                                                                                                                    | Description                                                                                                                 |
-| --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `bucket_id`                                                                                                                 | *str*                                                                                                                       | :heavy_check_mark:                                                                                                          | The object storage bucket ID                                                                                                |
-| `data`                                                                                                                      | [models.PostStorageBucketLifecycleRulesObjectStorageData](../../models/poststoragebucketlifecyclerulesobjectstoragedata.md) | :heavy_check_mark:                                                                                                          | N/A                                                                                                                         |
-| `retries`                                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                            | :heavy_minus_sign:                                                                                                          | Configuration to override the default retry behavior of the client.                                                         |
+| Parameter                                                                   | Type                                                                        | Required                                                                    | Description                                                                 |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `bucket_id`                                                                 | *str*                                                                       | :heavy_check_mark:                                                          | The object storage bucket ID                                                |
+| `data`                                                                      | [models.LifecycleRulePayloadData](../../models/lifecyclerulepayloaddata.md) | :heavy_check_mark:                                                          | N/A                                                                         |
+| `retries`                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)            | :heavy_minus_sign:                                                          | Configuration to override the default retry behavior of the client.         |
 
 ### Response
 
@@ -954,7 +954,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.patch_storage_bucket_lifecycle_rule(bucket_id="<id>", id="<id>", data={
-        "type": latitudesh_python_sdk.PatchStorageBucketLifecycleRuleObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRuleUpdatePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "<value>",
         },
@@ -978,7 +978,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.patch_storage_bucket_lifecycle_rule(bucket_id="<id>", id="<id>", data={
-        "type": latitudesh_python_sdk.PatchStorageBucketLifecycleRuleObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRuleUpdatePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "<value>",
         },
@@ -1002,7 +1002,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.patch_storage_bucket_lifecycle_rule(bucket_id="<id>", id="<id>", data={
-        "type": latitudesh_python_sdk.PatchStorageBucketLifecycleRuleObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRuleUpdatePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "<value>",
         },
@@ -1026,7 +1026,7 @@ with Latitudesh(
 ) as latitudesh:
 
     res = latitudesh.object_storage.patch_storage_bucket_lifecycle_rule(bucket_id="<id>", id="<id>", data={
-        "type": latitudesh_python_sdk.PatchStorageBucketLifecycleRuleObjectStorageType.LIFECYCLE_RULES,
+        "type": latitudesh_python_sdk.LifecycleRuleUpdatePayloadType.LIFECYCLE_RULES,
         "attributes": {
             "name": "delete-old-logs",
             "enabled": False,
@@ -1041,12 +1041,12 @@ with Latitudesh(
 
 ### Parameters
 
-| Parameter                                                                                                                   | Type                                                                                                                        | Required                                                                                                                    | Description                                                                                                                 |
-| --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `bucket_id`                                                                                                                 | *str*                                                                                                                       | :heavy_check_mark:                                                                                                          | The object storage bucket ID                                                                                                |
-| `id`                                                                                                                        | *str*                                                                                                                       | :heavy_check_mark:                                                                                                          | The lifecycle rule ID                                                                                                       |
-| `data`                                                                                                                      | [models.PatchStorageBucketLifecycleRuleObjectStorageData](../../models/patchstoragebucketlifecycleruleobjectstoragedata.md) | :heavy_check_mark:                                                                                                          | N/A                                                                                                                         |
-| `retries`                                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                            | :heavy_minus_sign:                                                                                                          | Configuration to override the default retry behavior of the client.                                                         |
+| Parameter                                                                               | Type                                                                                    | Required                                                                                | Description                                                                             |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `bucket_id`                                                                             | *str*                                                                                   | :heavy_check_mark:                                                                      | The object storage bucket ID                                                            |
+| `id`                                                                                    | *str*                                                                                   | :heavy_check_mark:                                                                      | The lifecycle rule ID                                                                   |
+| `data`                                                                                  | [models.LifecycleRuleUpdatePayloadData](../../models/lifecycleruleupdatepayloaddata.md) | :heavy_check_mark:                                                                      | N/A                                                                                     |
+| `retries`                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                        | :heavy_minus_sign:                                                                      | Configuration to override the default retry behavior of the client.                     |
 
 ### Response
 
