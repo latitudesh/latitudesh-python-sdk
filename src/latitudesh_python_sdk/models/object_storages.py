@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .object_storage_data import ObjectStorageData, ObjectStorageDataTypedDict
+from .pagination_meta import PaginationMeta, PaginationMetaTypedDict
 from latitudesh_python_sdk.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -14,23 +15,15 @@ from typing import List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-class ObjectStoragesMetaTypedDict(TypedDict):
-    pass
-
-
-class ObjectStoragesMeta(BaseModel):
-    pass
-
-
 class ObjectStoragesTypedDict(TypedDict):
     data: NotRequired[List[ObjectStorageDataTypedDict]]
-    meta: NotRequired[ObjectStoragesMetaTypedDict]
+    meta: NotRequired[PaginationMetaTypedDict]
 
 
 class ObjectStorages(BaseModel):
     data: Optional[List[ObjectStorageData]] = None
 
-    meta: Optional[ObjectStoragesMeta] = None
+    meta: Optional[PaginationMeta] = None
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

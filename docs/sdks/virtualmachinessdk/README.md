@@ -60,7 +60,7 @@ with Latitudesh(
     bearer=os.getenv("LATITUDESH_BEARER"),
 ) as latitudesh:
 
-    res = latitudesh.virtual_machines.create(x_correlation_id="e7229f39-2fae-455f-913f-fb987ca14af5", data={
+    res = latitudesh.virtual_machines.create(data={
         "type": latitudesh_python_sdk.VirtualMachinePayloadType.VIRTUAL_MACHINES,
         "attributes": {
             "name": "my-new-vm",
@@ -157,7 +157,6 @@ with Latitudesh(
 
 | Parameter                                                                               | Type                                                                                    | Required                                                                                | Description                                                                             |
 | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `x_correlation_id`                                                                      | *Optional[str]*                                                                         | :heavy_minus_sign:                                                                      | N/A                                                                                     |
 | `data`                                                                                  | [Optional[models.VirtualMachinePayloadData]](../../models/virtualmachinepayloaddata.md) | :heavy_minus_sign:                                                                      | N/A                                                                                     |
 | `retries`                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                        | :heavy_minus_sign:                                                                      | Configuration to override the default retry behavior of the client.                     |
 
@@ -188,7 +187,7 @@ with Latitudesh(
     bearer=os.getenv("LATITUDESH_BEARER"),
 ) as latitudesh:
 
-    res = latitudesh.virtual_machines.list(extra_fields_virtual_machines="credentials", page_size=20, page_number=1, x_correlation_id="0ce993a3-3aa8-44b7-9d33-403f64424d82")
+    res = latitudesh.virtual_machines.list(extra_fields_virtual_machines="credentials", page_size=20, page_number=1)
 
     while res is not None:
         # Handle items
@@ -208,7 +207,6 @@ with Latitudesh(
 | `page_size`                                                                                                                                                                                                                      | *Optional[int]*                                                                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                                               | Number of items to return per page                                                                                                                                                                                               |
 | `page_number`                                                                                                                                                                                                                    | *Optional[int]*                                                                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                                               | Page number to return (starts at 1)                                                                                                                                                                                              |
 | `stats_total`                                                                                                                                                                                                                    | *Optional[str]*                                                                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                                               | Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.                                                                                            |
-| `x_correlation_id`                                                                                                                                                                                                               | *Optional[str]*                                                                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                                               | N/A                                                                                                                                                                                                                              |
 | `retries`                                                                                                                                                                                                                        | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                                               | Configuration to override the default retry behavior of the client.                                                                                                                                                              |
 
 ### Response
@@ -322,7 +320,7 @@ with Latitudesh(
     res = latitudesh.virtual_machines.update_virtual_machine(virtual_machine_id="<id>", data={
         "type": latitudesh_python_sdk.VirtualMachineUpdatePayloadType.VIRTUAL_MACHINES,
         "attributes": {},
-    }, x_correlation_id="ca5c35c5-926e-4318-945c-78e2e44be964")
+    })
 
     # Handle response
     print(res)
@@ -360,7 +358,6 @@ with Latitudesh(
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `virtual_machine_id`                                                                      | *str*                                                                                     | :heavy_check_mark:                                                                        | N/A                                                                                       |
 | `data`                                                                                    | [models.VirtualMachineUpdatePayloadData](../../models/virtualmachineupdatepayloaddata.md) | :heavy_check_mark:                                                                        | N/A                                                                                       |
-| `x_correlation_id`                                                                        | *Optional[str]*                                                                           | :heavy_minus_sign:                                                                        | N/A                                                                                       |
 | `retries`                                                                                 | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                          | :heavy_minus_sign:                                                                        | Configuration to override the default retry behavior of the client.                       |
 
 ### Response

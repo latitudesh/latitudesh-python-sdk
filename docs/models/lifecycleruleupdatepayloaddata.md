@@ -1,0 +1,9 @@
+# LifecycleRuleUpdatePayloadData
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `type`                                                                                           | [models.LifecycleRuleUpdatePayloadType](../models/lifecycleruleupdatepayloadtype.md)             | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `attributes`                                                                                     | [models.LifecycleRuleUpdatePayloadAttributes](../models/lifecycleruleupdatepayloadattributes.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |

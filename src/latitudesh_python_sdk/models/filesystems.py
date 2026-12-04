@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .filesystem_data import FilesystemData, FilesystemDataTypedDict
+from .pagination_meta import PaginationMeta, PaginationMetaTypedDict
 from latitudesh_python_sdk.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -14,23 +15,15 @@ from typing import List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-class FilesystemsMetaTypedDict(TypedDict):
-    pass
-
-
-class FilesystemsMeta(BaseModel):
-    pass
-
-
 class FilesystemsTypedDict(TypedDict):
     data: NotRequired[List[FilesystemDataTypedDict]]
-    meta: NotRequired[FilesystemsMetaTypedDict]
+    meta: NotRequired[PaginationMetaTypedDict]
 
 
 class Filesystems(BaseModel):
     data: Optional[List[FilesystemData]] = None
 
-    meta: Optional[FilesystemsMeta] = None
+    meta: Optional[PaginationMeta] = None
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

@@ -9,11 +9,7 @@ from latitudesh_python_sdk.types import (
     serialize_with_info,
 )
 from latitudesh_python_sdk.types.basemodel import current_filtered_dump
-from latitudesh_python_sdk.utils import (
-    FieldMetadata,
-    HeaderMetadata,
-    QueryParamMetadata,
-)
+from latitudesh_python_sdk.utils import FieldMetadata, QueryParamMetadata
 import pydantic
 from pydantic import model_serializer
 from typing import Callable, Optional
@@ -35,7 +31,6 @@ class IndexVirtualMachineRequestTypedDict(TypedDict):
     r"""Page number to return (starts at 1)"""
     stats_total: NotRequired[str]
     r"""Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`."""
-    x_correlation_id: NotRequired[str]
 
 
 class IndexVirtualMachineRequest(BaseModel):
@@ -87,12 +82,6 @@ class IndexVirtualMachineRequest(BaseModel):
     ] = None
     r"""Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`."""
 
-    x_correlation_id: Annotated[
-        Optional[str],
-        pydantic.Field(alias="X-Correlation-ID"),
-        FieldMetadata(header=HeaderMetadata(style="simple", explode=False)),
-    ] = None
-
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -107,7 +96,6 @@ class IndexVirtualMachineRequest(BaseModel):
                 "page[size]",
                 "page[number]",
                 "stats[total]",
-                "X-Correlation-ID",
             ]
         )
         exclude_none = current_exclude_none()

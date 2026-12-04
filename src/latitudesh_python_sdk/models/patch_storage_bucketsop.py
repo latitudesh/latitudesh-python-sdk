@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 from .object_storage_data import ObjectStorageData, ObjectStorageDataTypedDict
-from enum import Enum
+from .object_storage_update_payload import (
+    ObjectStorageUpdatePayload,
+    ObjectStorageUpdatePayloadTypedDict,
+)
 from latitudesh_python_sdk.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -20,140 +23,9 @@ from typing import Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
-class PatchStorageBucketsObjectStorageType(str, Enum):
-    OBJECTS = "objects"
-
-
-class PatchStorageBucketsObjectStorageKeyFormat(str, Enum):
-    r"""Format of the log object keys. Defaults to SIMPLE_PREFIX."""
-
-    SIMPLE_PREFIX = "SIMPLE_PREFIX"
-    PARTITIONED_PREFIX_EVENT_TIME = "PARTITIONED_PREFIX_EVENT_TIME"
-    PARTITIONED_PREFIX_DELIVERY_TIME = "PARTITIONED_PREFIX_DELIVERY_TIME"
-
-
-class PatchStorageBucketsObjectStorageBucketLoggingTypedDict(TypedDict):
-    r"""Delivers the access logs of this bucket to another bucket. Only supported for high_performance storage."""
-
-    storage_id: str
-    r"""Bucket that receives the access logs, in the same project and region."""
-    prefix: NotRequired[str]
-    r"""Prefix for the log objects."""
-    key_format: NotRequired[PatchStorageBucketsObjectStorageKeyFormat]
-    r"""Format of the log object keys. Defaults to SIMPLE_PREFIX."""
-
-
-class PatchStorageBucketsObjectStorageBucketLogging(BaseModel):
-    r"""Delivers the access logs of this bucket to another bucket. Only supported for high_performance storage."""
-
-    storage_id: str
-    r"""Bucket that receives the access logs, in the same project and region."""
-
-    prefix: Optional[str] = None
-    r"""Prefix for the log objects."""
-
-    key_format: Optional[PatchStorageBucketsObjectStorageKeyFormat] = None
-    r"""Format of the log object keys. Defaults to SIMPLE_PREFIX."""
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(["prefix", "key_format"])
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class PatchStorageBucketsObjectStorageAttributesTypedDict(TypedDict):
-    versioning: NotRequired[bool]
-    locking: NotRequired[bool]
-    retention_mode: NotRequired[str]
-    retention_period: NotRequired[int]
-    bucket_logging: NotRequired[PatchStorageBucketsObjectStorageBucketLoggingTypedDict]
-    r"""Delivers the access logs of this bucket to another bucket. Only supported for high_performance storage."""
-
-
-class PatchStorageBucketsObjectStorageAttributes(BaseModel):
-    versioning: Optional[bool] = None
-
-    locking: Optional[bool] = None
-
-    retention_mode: Optional[str] = None
-
-    retention_period: Optional[int] = None
-
-    bucket_logging: Optional[PatchStorageBucketsObjectStorageBucketLogging] = None
-    r"""Delivers the access logs of this bucket to another bucket. Only supported for high_performance storage."""
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(
-            [
-                "versioning",
-                "locking",
-                "retention_mode",
-                "retention_period",
-                "bucket_logging",
-            ]
-        )
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
-class PatchStorageBucketsObjectStorageDataTypedDict(TypedDict):
-    type: PatchStorageBucketsObjectStorageType
-    attributes: PatchStorageBucketsObjectStorageAttributesTypedDict
-
-
-class PatchStorageBucketsObjectStorageData(BaseModel):
-    type: PatchStorageBucketsObjectStorageType
-
-    attributes: PatchStorageBucketsObjectStorageAttributes
-
-
-class PatchStorageBucketsObjectStorageRequestBodyTypedDict(TypedDict):
-    data: PatchStorageBucketsObjectStorageDataTypedDict
-
-
-class PatchStorageBucketsObjectStorageRequestBody(BaseModel):
-    data: PatchStorageBucketsObjectStorageData
-
-
 class PatchStorageBucketsRequestTypedDict(TypedDict):
     id: str
-    request_body: PatchStorageBucketsObjectStorageRequestBodyTypedDict
+    object_storage_update_payload: ObjectStorageUpdatePayloadTypedDict
 
 
 class PatchStorageBucketsRequest(BaseModel):
@@ -161,8 +33,8 @@ class PatchStorageBucketsRequest(BaseModel):
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
 
-    request_body: Annotated[
-        PatchStorageBucketsObjectStorageRequestBody,
+    object_storage_update_payload: Annotated[
+        ObjectStorageUpdatePayload,
         FieldMetadata(request=RequestMetadata(media_type="application/json")),
     ]
 
