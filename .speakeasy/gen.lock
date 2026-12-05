@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 97e9fd40-98a0-465e-9d1a-259beac76207
 management:
-  docChecksum: 255c5d731fb558930d0637753d0c2424
+  docChecksum: 64e30ec6fc06ca835bec2f3f04449f11
   docVersion: "2023-06-01"
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 3.4.9
-  configChecksum: ed97fb1af46a4f9495cc604d6bef0986
+  releaseVersion: 3.4.10
+  configChecksum: 36101cd6ebb6f85180d30051bd4f50e9
   repoURL: https://github.com/latitudesh/latitudesh-python-sdk.git
   installationURL: https://github.com/latitudesh/latitudesh-python-sdk.git
   published: true
 persistentEdits:
-  generation_id: 7728a0bd-8235-4267-8e75-cfc9ed386f81
-  pristine_commit_hash: e9457fbb09c3e276a9a62e8c088ec6e2096fe579
-  pristine_tree_hash: 4c4b740930653aea5e267146a05cd34cf63d77a5
+  generation_id: 01097104-bf7c-4b34-9e82-0cb20a540e53
+  pristine_commit_hash: 66d7573d196bbf0d6c504b8d40850e8a689ddca0
+  pristine_tree_hash: b4232fe34bc0b162da079a718c9d04d7c99e9f2c
 features:
   python:
     additionalDependencies: 1.1.0
@@ -3855,8 +3855,8 @@ trackedFiles:
     pristine_git_object: 93835626aa11b3be1b017045e52ded6102b16d12
   docs/models/serverdataattributes.md:
     id: f7a667a39ce7
-    last_write_checksum: sha1:07b7af3c7ed500498f0a01bc90a10fea98c352ea
-    pristine_git_object: 315727cdb01728d78be3e5a70a4c19fabf55e3e8
+    last_write_checksum: sha1:6adc6eda6191b362c4075a119c8a64eb2760f6c8
+    pristine_git_object: ec393586569d4eecf8551a56927947f7f4179d0f
   docs/models/serverdatafeatures.md:
     id: 88e420f3a34d
     last_write_checksum: sha1:7fe0488873ea0db5ccec9823c37b913c1507fb1d
@@ -5367,8 +5367,8 @@ trackedFiles:
     pristine_git_object: 3c0e9486434323f7c1a65a80ed3dd05fc2da7f89
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:2be86df8122d928b6957df424d296fb6280cefd5
-    pristine_git_object: 1eea57076f9ed1324b2559616da890e9a4918cab
+    last_write_checksum: sha1:b07f4146d01a24c57d1e798dcc49b1ca0af502db
+    pristine_git_object: 65cce5e63c53139bb7cf85943bd75a39db4a2d40
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:5354f07fd2821a42340f1573b7f3e029b8a852e1
@@ -5395,8 +5395,8 @@ trackedFiles:
     pristine_git_object: 7482ca81a653516ecd30fd1a10fdb6cc68839195
   src/latitudesh_python_sdk/_version.py:
     id: 65dde1ef31c9
-    last_write_checksum: sha1:2c25796f9c2af5759f46783e571db22b683814e4
-    pristine_git_object: 7c9eeabcfe0a4732e0b32e78541127eb039425b9
+    last_write_checksum: sha1:afe31721f062e1ddeb3290c58ef653a977fc6214
+    pristine_git_object: 042f236d9495199f616b97aa209525b4bf641a1e
   src/latitudesh_python_sdk/apikeys_sdk.py:
     id: 633cbc9c65bd
     last_write_checksum: sha1:af2a49602a6b6a0bc09a8c64a01481e9ded6230b
@@ -6703,8 +6703,8 @@ trackedFiles:
     pristine_git_object: 4cc6056dfa40f7dd95566d638c24cf23595f01b2
   src/latitudesh_python_sdk/models/server_data.py:
     id: b699a1777e2d
-    last_write_checksum: sha1:f5704bb52d586e2638cb467e199a9082ede86936
-    pristine_git_object: 25ee99343bd81467d6cc2ab743860a63092a56e6
+    last_write_checksum: sha1:c3823b50e2a32fe57dc85412b37e6b6b041e2943
+    pristine_git_object: 478b65ed8fe587b947aaaa18865c59b5a72b34da
   src/latitudesh_python_sdk/models/server_exit_rescue_modeop.py:
     id: 674671301c5a
     last_write_checksum: sha1:6284fc693468b40debd942f919d4eff8f64e1ea2
@@ -12652,19 +12652,6 @@ examples:
           application/vnd.api+json: {"data": {"id": "aiep_Av9BVDavORm1W", "type": "inference_endpoints", "attributes": {"name": "ded-chat-vwt7h1", "model": "qwen3-30b-a3b-fp8-15", "site": "DAL", "status": "running", "failure_reason": null, "failure_message": null, "replicas": {"desired": 3, "ready": 2}, "created_at": "2026-11-30T15:16:05Z"}}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Python SDK Changes:
-  * `latitudesh.virtual_machines.create()`:  `request.x_correlation_id` **Removed** (Breaking ⚠️)
-  * `latitudesh.virtual_machines.list()`:  `request.x_correlation_id` **Removed** (Breaking ⚠️)
-  * `latitudesh.virtual_machines.update_virtual_machine()`:  `request.x_correlation_id` **Removed** (Breaking ⚠️)
-  * `latitudesh.inference.get_inference_endpoints()`: **Added**
-  * `latitudesh.inference.post_inference_endpoint()`: **Added**
-  * `latitudesh.inference.get_inference_endpoint()`: **Added**
-  * `latitudesh.inference.delete_inference_endpoint()`: **Added**
-  * `latitudesh.inference.patch_inference_endpoint()`: **Added**
-  * `latitudesh.object_storage.get_storage_buckets()`:  `response.meta.stats` **Added**
-  * `latitudesh.filesystem_storage.list_filesystems()`:  `response.meta.stats` **Added**
-  * `latitudesh.block_storage.list_volumes()`:  `response.meta.stats` **Added**
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

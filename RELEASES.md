@@ -317,3 +317,13 @@ Based on:
 - [python v3.4.9] .
 ### Releases
 - [PyPI v3.4.9] https://pypi.org/project/latitudesh-python-sdk/3.4.9 - .
+
+## 2026-12-05 00:16:00
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v3.4.10] .
+### Releases
+- [PyPI v3.4.10] https://pypi.org/project/latitudesh-python-sdk/3.4.10 - .

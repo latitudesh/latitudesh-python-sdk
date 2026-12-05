@@ -2,8 +2,8 @@ speakeasyVersion: 1.813.4
 sources:
     Latitude.sh API:
         sourceNamespace: latitude-sh-api
-        sourceRevisionDigest: sha256:c1d593ff97f0e3fdce0e7400b1a27aadb2a8816529529428cfca8a070fdd8395
-        sourceBlobDigest: sha256:f4ed49b37ea8c82e87a7e22f0d0c8b9c23aa5630c91ff1c7682c9d03111dd9cc
+        sourceRevisionDigest: sha256:e9990172ed182488a7ade178ba2659af39d690a3c1c8d2b40877f8d78a06ad3a
+        sourceBlobDigest: sha256:2be6e043d8a3c0e51d2376dfbcd1624e4610091bc7ba4d78da8ffa3e5655cc4f
         tags:
             - latest
             - "2023-06-01"
@@ -11,10 +11,10 @@ targets:
     latitudesh:
         source: Latitude.sh API
         sourceNamespace: latitude-sh-api
-        sourceRevisionDigest: sha256:c1d593ff97f0e3fdce0e7400b1a27aadb2a8816529529428cfca8a070fdd8395
-        sourceBlobDigest: sha256:f4ed49b37ea8c82e87a7e22f0d0c8b9c23aa5630c91ff1c7682c9d03111dd9cc
+        sourceRevisionDigest: sha256:e9990172ed182488a7ade178ba2659af39d690a3c1c8d2b40877f8d78a06ad3a
+        sourceBlobDigest: sha256:2be6e043d8a3c0e51d2376dfbcd1624e4610091bc7ba4d78da8ffa3e5655cc4f
         codeSamplesNamespace: latitude-sh-api-python-code-samples
-        codeSamplesRevisionDigest: sha256:5f5d6abbbcae66567a5dff223471f4e1b4abff9be3e6115931180de5c5d43b51
+        codeSamplesRevisionDigest: sha256:c6ca8a354fad96a5501ecb36fa3f3a0a24d12144581e0408a4d2a8fe79a71f64
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

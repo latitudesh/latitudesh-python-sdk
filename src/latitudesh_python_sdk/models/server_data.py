@@ -663,7 +663,7 @@ class ServerDataAttributesTypedDict(TypedDict):
     r"""Feature slugs supported by the server hardware (e.g. `direct_remote_access`)."""
     rescue_allowed: NotRequired[bool]
     primary_ipv4: NotRequired[Nullable[str]]
-    r"""The public IPv4. For a server in a VPC, its floating public IP, or null without one."""
+    r"""The public IPv4. For a server in a VPC, its floating public IP, or its private VPC IPv4 without one."""
     primary_ipv6: NotRequired[Nullable[str]]
     created_at: NotRequired[Nullable[str]]
     scheduled_deletion_at: NotRequired[Nullable[str]]
@@ -738,7 +738,7 @@ class ServerDataAttributes(BaseModel):
     rescue_allowed: Optional[bool] = None
 
     primary_ipv4: OptionalNullable[str] = UNSET
-    r"""The public IPv4. For a server in a VPC, its floating public IP, or null without one."""
+    r"""The public IPv4. For a server in a VPC, its floating public IP, or its private VPC IPv4 without one."""
 
     primary_ipv6: OptionalNullable[str] = UNSET
 
